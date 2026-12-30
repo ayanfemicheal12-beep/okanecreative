@@ -20,12 +20,10 @@
 <meta name="author" content="Okane Creative">
 <meta name="theme-color" content="#0a3433">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Okane Creative", "description": "Book marketing and author services for independent and traditionally published authors.", "foundingDate": "2024", "serviceType": ["Book marketing", "Amazon listing optimisation", "Book launch campaigns", "Author websites", "Email marketing for authors"], "founder": {"@type": "Person", "name": "Michael Okanlawon"}, "areaServed": "Worldwide"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Okane Creative", "description": "Book marketing and author services for independent and traditionally published authors.", "foundingDate": "2024", "serviceType": ["Book publishing services", "Book editing", "Book cover design", "Book marketing", "Amazon listing optimisation", "Book launch campaigns", "Author websites", "Email marketing for authors"], "founder": {"@type": "Person", "name": "Michael Okanlawon"}, "areaServed": "Worldwide"}</script>
 <style>
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
 .chips a { text-decoration: none; color: var(--on-teal); border: 1px solid rgba(255,255,255,.22); padding: 9px 15px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
@@ -43,31 +41,78 @@
 @media (max-width: 600px) { .svc-list { grid-template-columns: minmax(0, 1fr); } }
 .terms .card h3 { font-size: 20px; }
 .terms .card p { color: var(--mute); }
+
+.mock { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); overflow: hidden; }
+.mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--teal-800); color: var(--on-teal); font-size: 13.5px; }
+.mock-bar b { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.mock-body { padding: 20px; }
+.mock-title { font: 600 22px/1.2 var(--display); margin: 2px 0 14px; }
+.mtiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mtile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.mtile small { display: block; font-size: 12px; color: var(--mute); }
+.mtile b { font: 700 19px/1.2 var(--body); font-variant-numeric: tabular-nums; }
+.mtile i { display: block; font-style: normal; font-size: 12px; color: #0f7a2a; font-weight: 700; }
+.mchart { margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 4px; }
+.mlog { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.mlog li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px dashed var(--line); }
+.mlog span { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 11px; font-weight: 800; }
+.sample { font-size: 12.5px; color: var(--mute); padding: 0 20px 16px; margin: 0; }
+@media (max-width: 520px) { .mtiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mtile:last-child { display: none; } }
+
+.pillars .card p { color: var(--mute); }
+.promise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; margin-bottom: 48px; }
+.promise p { font-size: 19px; color: var(--mute); }
+.numbers { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 22px; }
+.numbers b { display: block; font: 600 36px/1 var(--display); color: var(--teal-900); }
+.numbers span { font-size: 14px; color: var(--mute); }
+@media (max-width: 860px) { .promise { grid-template-columns: minmax(0, 1fr); } }
+.shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
+.shelf > a { grid-column: span 2; }
+.shelf > a.shelf-wide { grid-column: span 3; }
+.shelf a { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 20px 26px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.shelf .book { --w: 150px; margin-bottom: 26px; }
+.shelf h3 { font-size: 21px; margin: 8px 0 6px; }
+.shelf p { color: var(--mute); font-size: 15px; margin: 0; }
+@media (max-width: 820px) { .shelf { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin: 0 auto; } .shelf > a, .shelf > a.shelf-wide { grid-column: auto; } }
+.teal .showcase h2 { color: var(--on-teal); }
+.feature-hh { margin-top: 28px; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(26px, 4vw, 44px); border-radius: 28px; background: linear-gradient(135deg, #f6ecd6, #ead9b5); border: 1px solid #e2cfa5; box-shadow: var(--shadow); }
+.feature-hh h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 12px 0 6px; color: #1f3566; }
+.feature-hh .by { font-weight: 700; color: #a3262f; margin-bottom: 14px; }
+.feature-hh p { color: #4a4436; }
+.fh-cards { position: relative; height: clamp(260px, 30vw, 360px); }
+.fh-cards .zoom { position: absolute; width: 64%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 44px -20px rgba(31,53,102,.55); transition: transform .3s ease; }
+.fh-cards .zoom img { display: block; width: 100%; height: auto; }
+.fh-cards .c1 { left: 0; top: 0; transform: rotate(-4deg); z-index: 1; }
+.fh-cards .c2 { right: 0; top: 14%; transform: rotate(3deg); z-index: 2; }
+.fh-cards .c3 { left: 16%; bottom: 0; transform: rotate(-1deg); z-index: 3; }
+.fh-cards .zoom:hover { transform: rotate(0) translateY(-6px) scale(1.02); z-index: 4; }
+@media (max-width: 860px) { .feature-hh { grid-template-columns: minmax(0, 1fr); } .fh-cards { height: 300px; } }
+@media (max-width: 480px) { .fh-cards { height: 230px; } .fh-cards .zoom { width: 70%; } }
 </style>
 </head>
 <body class="has-mobile-cta">
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce">Launching a book soon? Start with a <a href="apply.html">free listing review</a>. No calls, all by email.</div>
+<div class="announce">New: we now edit, design and publish books too. <a href="publishing.html">See publishing</a>.</div>
 <header class="site-header">
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="Okane Creative, home">
       <img src="logo.svg" alt="" width="42" height="42">
-      <span>Okane Creative<small>Book marketing &amp; author services</small></span>
+      <span>Okane Creative<small>Book publishing &amp; marketing</small></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="services.html" aria-current="page">Services</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
-      <li><a class="btn btn-primary" href="apply.html">Apply for a campaign</a></li>
+      <li><a href="publishing.html">Publishing</a></li><li><a href="services.html" aria-current="page">Marketing</a></li><li><a href="work.html">Work</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-primary" href="apply.html">Start your book</a></li>
     </ul>
   </div>
 </header>
 <main id="main">
 
 <section class="page-hero"><div class="wrap">
-  <p class="kicker">Services &amp; packages</p>
+  <p class="kicker">Marketing services</p>
   <h1>Everything your book needs to reach readers</h1>
   <p class="lead">Choose a package, or combine individual services into a campaign built for your book. Every project starts from your book's own data, and every client gets a live results page.</p>
-  <nav class="chips" aria-label="Sections"><a href="#packages">Packages</a><a href="#amazon">Amazon &amp; retailer optimisation</a><a href="#launch">Launch &amp; promotion campaigns</a><a href="#outreach">Reviews, podcasts &amp; outreach</a><a href="#websites">Author websites</a><a href="#email">Email marketing &amp; reader lists</a><a href="#content">Promotional content</a><a href="#audio">Audiobooks &amp; publishing guidance</a><a href="#strategy">Strategy &amp; reporting</a></nav>
+  <nav class="chips" aria-label="Sections"><a href="#packages">Packages</a><a href="#amazon">Amazon &amp; retailer optimisation</a><a href="#launch">Launch &amp; promotion campaigns</a><a href="#outreach">Reviews, podcasts &amp; outreach</a><a href="#websites">Author websites</a><a href="#email">Email marketing &amp; reader lists</a><a href="#content">Promotional content</a><a href="#audio">Audiobooks &amp; publishing</a><a href="#strategy">Strategy &amp; reporting</a></nav>
 </div></section>
 
 <section class="band paper" id="packages"><div class="wrap">
@@ -121,13 +166,156 @@
   <div class="svc-side"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><h2>Promotional content</h2><p>Assets that make people stop scrolling and look at your book.</p></div>
   <div class="svc-list"><div class="svc-item"><h3>Social media graphics and quote cards</h3><p>On-brand visuals for launch, reviews, events and milestones.</p></div><div class="svc-item"><h3>Book trailers and short videos</h3><p>Short-form video for Reels, TikTok and YouTube Shorts.</p></div><div class="svc-item"><h3>Podcast promotional assets</h3><p>Episode images and audio clips to share your interviews widely.</p></div><div class="svc-item"><h3>Ad creative</h3><p>Images and copy for Amazon, Facebook and Instagram campaigns.</p></div><div class="svc-item"><h3>Media kit</h3><p>A one-page sheet for press, podcasts, bookstores and events.</p></div></div>
 </div><div class="svc-group reveal" id="audio">
-  <div class="svc-side"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="6" rx="2"/><rect x="16" y="14" width="5" height="6" rx="2"/></svg></span><h2>Audiobooks &amp; publishing guidance</h2><p>Help with the bigger decisions and formats around your book.</p></div>
-  <div class="svc-list"><div class="svc-item"><h3>Audiobook planning and coordination</h3><p>Choosing a route to audio, preparing the files and coordinating production.</p></div><div class="svc-item"><h3>Audiobook launch and promotion</h3><p>Getting the new format in front of listeners with its own launch plan.</p></div><div class="svc-item"><h3>Publishing guidance</h3><p>Plain-language advice on formats, platforms and what paid publishing packages really include, before you commit.</p></div></div>
+  <div class="svc-side"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="6" rx="2"/><rect x="16" y="14" width="5" height="6" rx="2"/></svg></span><h2>Audiobooks &amp; publishing</h2><p>Help with the bigger decisions and formats around your book.</p></div>
+  <div class="svc-list"><div class="svc-item"><h3>Audiobook planning and coordination</h3><p>Choosing a route to audio, preparing the files and coordinating production.</p></div><div class="svc-item"><h3>Audiobook launch and promotion</h3><p>Getting the new format in front of listeners with its own launch plan.</p></div><div class="svc-item"><h3>Full publishing</h3><p>Editing, cover, formatting and publishing setup, managed for you. <a href="publishing.html">See publishing packages</a>.</p></div></div>
 </div><div class="svc-group reveal" id="strategy">
   <div class="svc-side"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h2>Strategy &amp; reporting</h2><p>Clear thinking before spending, and clear reporting after.</p></div>
   <div class="svc-list"><div class="svc-item"><h3>Full book marketing audit</h3><p>Your listing, positioning, platforms and past promotions reviewed, with priorities ranked.</p></div><div class="svc-item"><h3>90-day marketing plan</h3><p>What to do, in what order, and what each step should achieve.</p></div><div class="svc-item"><h3>Live results page</h3><p>Your private page with rank, ratings, readers sent, list growth and a dated log of all work.</p></div><div class="svc-item"><h3>Written progress reports</h3><p>Plain-language updates by email: what we did, what changed, and what's next.</p></div></div>
 </div>
 </div></section>
+<section class="band journey" id="how-it-works" aria-labelledby="jr-title">
+  <div class="wrap">
+    <div class="head reveal"><p class="kicker">How it works</p><h2 id="jr-title">What happens to your book</h2>
+      <p class="lead">Follow one book from overlooked to found. Every campaign runs this way, in this order.</p></div>
+    <div class="jr">
+      <figure class="jr-stage" aria-hidden="true">
+        <div class="jr-scene" data-scene="5">
+          <div class="bk">
+            <div class="bk-scan"></div>
+            <div class="bk-top">
+              <div class="bk-cover"><em>Your Book</em><small>A novel</small></div>
+              <div class="bk-meta">
+                <strong class="bk-title">Your Book</strong><span class="bk-by">by You</span>
+                <div class="bk-row bk-rate"><span class="bk-stars"><span>★★★★★</span></span><span class="bk-count">(<span data-count="ratings">54</span>)</span><span class="bk-mark"><b>!</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <span class="bk-rank">#<span data-count="rank">18,406</span> in Kindle Store</span>
+              </div>
+            </div>
+            <div class="bk-row bk-chips"><span>Fiction</span><span class="add">Family saga</span><span class="add">Coming of age</span><span class="bk-mark"><b>!</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="bk-row bk-desc">
+              <p class="bk-hook">One summer, the garden started keeping secrets.</p>
+              <i></i><i></i><i></i><i></i><span class="bk-mark"><b>!</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="bk-aplus"><i></i><i></i><i></i></div>
+            <div class="bk-buy">Buy now</div>
+          </div>
+          <ul class="jr-ch"><li style="--i:0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Newsletters</span><i></i><i></i><i></i></li><li style="--i:1"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></svg><span>Deal sites</span><i></i><i></i><i></i></li><li style="--i:2"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ads</span><i></i><i></i><i></i></li><li style="--i:3"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Podcasts</span><i></i><i></i><i></i></li></ul>
+          <div class="jr-bubbles"><span>★★★★★</span><span>★★★★★</span><span>★★★★☆</span></div>
+          <div class="jr-res">
+            <div class="jr-res-head"><strong>Your results page</strong><span class="jr-live"><i></i>Live</span></div>
+            <svg class="jr-chart" viewBox="0 0 300 110" preserveAspectRatio="none">
+              <defs><linearGradient id="jrfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7c7b" stop-opacity=".28"/><stop offset="1" stop-color="#0e7c7b" stop-opacity="0"/></linearGradient></defs>
+              <path class="jr-grid" d="M0 27.5H300M0 55H300M0 82.5H300"/>
+              <path class="jr-area" d="M0 100 C40 98 60 92 90 80 S140 62 170 50 S230 24 300 12 V110 H0Z" fill="url(#jrfill)"/>
+              <path class="jr-line" d="M0 100 C40 98 60 92 90 80 S140 62 170 50 S230 24 300 12" pathLength="1"/>
+              <circle class="jr-pt" cx="90" cy="80" r="5"/><circle class="jr-pt" cx="170" cy="50" r="5"/><circle class="jr-pt" cx="262" cy="20" r="5"/>
+            </svg>
+            <ul class="jr-log">
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Description rewritten</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Newsletter feature sent</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Review copies delivered</span></li>
+            </ul>
+          </div>
+        </div>
+        <figcaption class="jr-note">An illustration, not a real client's figures. Every book is different, and no one can promise sales.</figcaption>
+      </figure>
+      <div class="jr-steps"><span class="jr-rail" aria-hidden="true"></span>
+      <article class="jr-step" data-step="1">
+        <span class="jr-num" aria-hidden="true">1</span>
+        <div><span class="jr-tag">Free</span><h3>We read your book page the way a buyer does</h3><p>Your free listing review finds exactly where browsers lose interest: the description, the ratings, the categories, the price.</p></div>
+      </article>
+      <article class="jr-step" data-step="2">
+        <span class="jr-num" aria-hidden="true">2</span>
+        <div><span class="jr-tag">Listing Rescue</span><h3>We fix what's holding it back</h3><p>A description that opens with a hook, three well-chosen categories, seven keywords and A+ Content. The page starts to do its job.</p></div>
+      </article>
+      <article class="jr-step" data-step="3">
+        <span class="jr-num" aria-hidden="true">3</span>
+        <div><span class="jr-tag">Launch and promotion</span><h3>We put it in front of the right readers</h3><p>Reader newsletters, deal sites, ads and podcasts send readers of your genre to a page that's ready for them.</p></div>
+      </article>
+      <article class="jr-step" data-step="4">
+        <span class="jr-num" aria-hidden="true">4</span>
+        <div><span class="jr-tag">Reviews</span><h3>Reviews start to build</h3><p>Early readers and book bloggers leave honest reviews, and every new rating makes the next reader more likely to buy.</p></div>
+      </article>
+      <article class="jr-step" data-step="5">
+        <span class="jr-num" aria-hidden="true">5</span>
+        <div><span class="jr-tag">Your results page</span><h3>You see every step</h3><p>Your private results page shows your rank over time beside every action we took. Nothing hidden, no guessing.</p></div>
+      </article>
+        <div class="jr-cta">
+          <a class="btn btn-primary" href="apply.html">Start with a free listing review</a>
+          <button class="btn btn-ghost" type="button" data-ask="Check my book listing">Run the one-minute checkup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="journey.js" defer></script>
+<section class="band teal">
+  <div class="wrap showcase">
+    <div class="reveal">
+      <p class="kicker">Full transparency</p>
+      <h2>Your own live results page</h2>
+      <p class="lead">Most book marketing disappears into a black box. With us, you get a private page that updates as your campaign runs.</p>
+      <ul class="ticks">
+        <li>Your Amazon rank over time, with every action marked on the chart</li>
+        <li>Ratings gained and readers sent to your book, by channel</li>
+        <li>Email list growth and any sales figures you share</li>
+        <li>A dated log of everything we've done for you</li>
+      </ul>
+    </div>
+    <div class="mock reveal" aria-label="Example of a client results page">
+  <div class="mock-bar"><b>Your results page</b><span class="tag live">Live</span></div>
+  <div class="mock-body">
+    <small style="color:var(--mute)">Campaign results for</small>
+    <div class="mock-title">Your Book Title</div>
+    <div class="mtiles">
+      <div class="mtile"><small>Amazon rank now</small><b>#24,310</b><i>▲ from #301,900</i></div>
+      <div class="mtile"><small>Ratings</small><b>38</b><i>+19 since start</i></div>
+      <div class="mtile"><small>Readers sent</small><b>412</b><small>via campaign links</small></div>
+    </div>
+    <div class="mchart"><svg viewBox="0 0 320 120" aria-hidden="true">
+      <rect x="0" y="0" width="70" height="104" fill="#f2ede3"/>
+      <text x="6" y="14" font-size="9" fill="#5c574f" font-family="Manrope, sans-serif">Before</text>
+      <g stroke="#ece6da"><path d="M0 26H320M0 52H320M0 78H320M0 104H320"/></g>
+      <path d="M0 98 C20 97 40 99 70 96 C 82 95 88 60 100 50 C 120 46 140 56 160 60 C 176 62 180 30 196 22 C 216 20 236 30 256 34 C 270 36 276 20 290 18 C 300 18 310 24 320 26" fill="none" stroke="#257de0" stroke-width="2.5"/>
+      <g stroke="#0e7c7b" stroke-dasharray="3 3"><path d="M86 8V104M180 8V104M276 8V104"/></g>
+      <g font-size="9" font-weight="800" fill="#fff" font-family="Manrope, sans-serif" text-anchor="middle">
+        <circle cx="86" cy="8" r="7" fill="#0e7c7b"/><text x="86" y="11">1</text>
+        <circle cx="180" cy="8" r="7" fill="#0e7c7b"/><text x="180" y="11">2</text>
+        <circle cx="276" cy="8" r="7" fill="#0e7c7b"/><text x="276" y="11">3</text></g>
+    </svg></div>
+    <ol class="mlog">
+      <li><span>3</span>Featured in a 40,000-reader genre newsletter</li>
+      <li><span>2</span>Ebook price promotion, 5 days</li>
+      <li><span>1</span>New description and three better-fit categories</li>
+    </ol>
+  </div>
+  <p class="sample">Example with sample figures. Every client gets their own private page.</p>
+</div>
+  </div>
+</section>
+<section class="band paper">
+  <div class="wrap">
+    <div class="head center reveal"><p class="kicker">Is this for you?</p><h2>We do our best work with authors who are ready</h2>
+      <p class="lead center">A campaign works when the book, the timing and the commitment line up. Here's how to tell.</p></div>
+    <div class="fit">
+      <div class="card yes reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></span>A great fit if…</h3>
+        <ul class="ticks">
+          <li>You have a manuscript to publish, or a book that is out or launching soon</li>
+          <li>You're ready to invest properly in your book's success</li>
+          <li>You want a plan built from your book's real numbers, and to see every result</li>
+          <li>You're open to improving your description, price, categories or positioning</li>
+          <li>You write for a clear readership: fiction, memoir, poetry, faith, children's or non-fiction</li>
+        </ul></div>
+      <div class="card no reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Probably not right if…</h3>
+        <ul class="cross">
+          <li>You're looking for guaranteed sales or a promised bestseller rank</li>
+          <li>You want bought reviews, fake rankings or spam. We never do these.</li>
+          <li>You need big results this week with no budget for promotion</li>
+          <li>You want a publisher to pay you an advance. That's traditional publishing, and we'll happily tell you if you should try it first.</li>
+        </ul></div>
+    </div>
+    <div class="btns" style="justify-content:center;margin-top:34px"><a class="btn btn-primary" href="apply.html">Sounds like you? Apply now <span class="arrow">→</span></a></div>
+  </div>
+</section>
 <section class="band"><div class="wrap">
   <div class="cta reveal">
     <div><h2>Not sure which package fits?</h2><p>Apply and tell us about your book. We'll recommend the package, or the handful of services, that would make the biggest difference, and tell you honestly what wouldn't.</p></div>
@@ -139,11 +327,12 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img src="logo.svg" alt="" width="42" height="42"><span>Okane Creative<small>Book marketing &amp; author services</small></span></a>
+        <a class="logo" href="index.html"><img src="logo.svg" alt="" width="42" height="42"><span>Okane Creative<small>Book publishing &amp; marketing</small></span></a>
         <p class="foot-note">Helping independent and traditionally published authors reach the readers their books deserve, since 2024. We work by email, and we always show our work.</p>
+        <div class="social" data-social></div>
       </div>
       <div><h4>Explore</h4><ul>
-        <li><a href="services.html">Services</a></li><li><a href="work.html">Our work</a></li>
+        <li><a href="publishing.html">Publishing</a></li><li><a href="services.html">Marketing services</a></li><li><a href="work.html">Our work</a></li><li><a href="reviews.html">Reviews</a></li>
         <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
         <li><a href="apply.html">Apply for a campaign</a></li><li><a href="services.html#packages">Packages</a></li></ul></div>
       <div><h4>Services</h4><ul>

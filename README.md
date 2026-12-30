@@ -13,7 +13,10 @@ Okane Creative helps authors reach the readers their books deserve: Amazon listi
 | Page | What it's for |
 |---|---|
 | `index.html` | Home: who we help, packages, process, recent work and FAQ |
-| `services.html` | Every service in detail |
+| `publishing.html` | Publishing packages, prices, process and terms |
+| `making.js` | The 3D manuscript-to-book opening (readable source in `making-source/`) |
+| `services.html` | Every marketing service in detail |
+| `reviews.html` | Client reviews and the form to leave one (edit `reviews.js` to add reviews) |
 | `work.html` | Covers, mockups and campaigns, including *Hector and Heloise in Paris* by R. Janet Walraven |
 | `about.html` | About Okane Creative and Michael Okanlawon |
 | `contact.html` | Get in touch by email |

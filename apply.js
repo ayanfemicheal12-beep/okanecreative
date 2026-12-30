@@ -15,11 +15,15 @@
     let i = 0;
 
     // A package button elsewhere on the site links here as apply.html#launch etc.
-    const packages = { listing: "Listing Rescue", launch: "Launch Campaign", growth: "Author Growth Plan" };
+    const packages = { publish: "Publish", "publish-launch": "Publish + Launch", authority: "Authority", listing: "Listing Rescue", launch: "Launch Campaign", growth: "Author Growth Plan" };
     const pre = packages[location.hash.slice(1)];
     if (pre) {
       const r = form.querySelector(`input[name="package"][value="${pre}"]`);
       if (r) r.checked = true;
+      if (["publish", "publish-launch", "authority"].includes(location.hash.slice(1))) {
+        form.querySelector('input[name="stage"][value="writing"]').checked = true;
+        form.querySelector('input[name="publishing"][value="Not published yet"]').checked = true;
+      }
     }
 
     form.addEventListener("change", (e) => {
@@ -107,7 +111,7 @@
       }
       // Fallback: the same answers, as an email
       const subject = `Application: ${d.book_title}`;
-      const body = `Hi Okane Creative,\n\nI'd like to apply for a campaign.\n\n${summary(d)}\n\nThank you,\n${d.name}`;
+      const body = `Hi Okane Creative,\n\nI'd like to talk about my book.\n\n${summary(d)}\n\nThank you,\n${d.name}`;
       const href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const panel = document.getElementById("apply-mail");
       panel.querySelector("pre").textContent = `To: ${form.dataset.to}\nSubject: ${subject}\n\n${body}`;

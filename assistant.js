@@ -169,19 +169,24 @@ The quickest way to find out which applies to you is a **book checkup**: tell me
 - **Launches and promotion:** launch plans, price promotions with newsletters and deal sites, Amazon and social ads.
 - **Reviews and outreach:** early-reader reviews, book bloggers, bookstagram, podcast guest spots.
 - **Author websites, email lists and newsletters,** plus promotional graphics and short videos.
-- **Audiobook planning and publishing guidance.**
+- **Publishing:** editing, cover design, formatting and publishing setup, with you keeping your rights and royalties.
+- **Audiobook planning.**
 
 Every client gets a private, live results page showing every action and its effect. See all services on services.html.`,
       chips: ["How much does it cost?", "Which package is right for me?", "How does it work?"] },
+    { id: "publish", re: /publish(ing)? (my|a|packages?|services?)|do you publish|self-?publish|manuscript|isbn|editing|\beditor\b|formatting|cover design/i,
+      a: () => "Yes, we publish books: editing by a person, cover design, formatting, ISBN and Amazon setup in your own account. You keep your rights and royalties, and packages start at $3,500. See [publishing packages](publishing.html), or tell us about your manuscript on apply.html." },
     { id: "price", re: /(how much|price|pricing|cost|costs|fee|fees|budget|charge|expensive|cheap|afford|rates?)\b/i,
-      a: () => `Every project gets a **fixed quote**, so you know the full price before anything starts. It's written after your free listing review, because a book with 3 ratings needs something very different from one with 300.
+      a: () => `**Publishing packages** start at $3,500, $6,000 and $10,000; see publishing.html.
+
+Every project gets a **fixed quote**, so you know the full price before anything starts. It's written after your free listing review, because a book with 3 ratings needs something very different from one with 300.
 
 Ad spend and third-party fees (like newsletter promotions) are always agreed with you separately; nothing is added without your yes.
 
 The fastest way to a quote is to apply on apply.html, or run a quick checkup with me first.`,
       chips: ["Which package is right for me?", "Check my book listing", "Do you guarantee sales?"] },
     { id: "packages", re: /package|plan(s)?\b|which (one|option)|right for me|launch campaign|listing rescue|growth plan/i,
-      a: () => `There are three packages:
+      a: () => `If you have a manuscript to publish, see publishing.html. If your book is already out or nearly out, there are three marketing packages:
 
 - **Listing Rescue** (one-off): for a published book that isn't selling as it should. Listing review, description rewrite, 3 categories and 7 keywords, A+ Content, pricing advice and 30 days of tracking.
 - **Launch Campaign** (6 to 8 weeks): for books on pre-order or launching in the next six months. A week-by-week plan, review campaign, newsletter features, outreach, ads and launch graphics.
@@ -237,8 +242,6 @@ Want me to check yours?`,
       chips: ["Check my book listing"] },
     { id: "audio", re: /audio ?book|narrat|acx|audible/i,
       a: () => "We help plan and coordinate audiobooks: whether it's worth it for your book, choosing a narrator, the production route and how to promote the release. Ask for a quote on apply.html." },
-    { id: "publish", re: /publish (my|a)|self-?publish|isbn|print|paperback|editing|editor|format/i,
-      a: () => "We give plain-language publishing guidance: self-publishing versus publishers, ISBNs, formats and pricing, and how to avoid expensive packages you don't need. Tell me where you are in the process and I'll point you in the right direction." },
     { id: "website", re: /website|site|domain|landing page/i,
       a: () => "We build hand-coded, fast author websites that Google can find: book pages with buy links, an about page and a newsletter sign-up, so readers who hear about you have somewhere to go. Want to see examples? Have a look at work.html." },
     { id: "email", re: /email list|newsletter|mailchimp|subscribers|mailing list|reader magnet/i,

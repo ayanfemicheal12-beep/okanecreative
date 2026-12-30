@@ -1,3 +1,5 @@
+@font-face { font-family: "Literata Variable"; src: url(literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Okane Creative website
    VOICE: warm, literate, straight-talking. A partner for authors, not a hype agency.
    IDEA: a well-made book: deep teal cloth cover, cream pages, an orange ribbon marker.
@@ -12,16 +14,16 @@
   --teal-50: #e4f1ef;
   --orange: #e8772e;
   --orange-ink: #a94f17;
-  --cream: #faf6ee;
-  --paper: #fffdf8;
+  --cream: #f1f5f2;
+  --paper: #ffffff;
   --ink: #1b1a17;
   --mute: #5c574f;
-  --line: #e6dece;
+  --line: #d5dfd9;
   --on-teal: #f6f1e6;
   --on-teal-mute: #b9d3cf;
   --radius: 18px;
   --shadow: 0 1px 0 rgba(27, 26, 23, .04), 0 22px 44px -30px rgba(10, 52, 51, .45);
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Literata Variable", Georgia, "Times New Roman", serif;
   --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -68,7 +70,7 @@ p { margin: 0 0 1em; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(250, 246, 238, .88); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
 .site-header.scrolled { border-bottom-color: var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
@@ -724,3 +726,27 @@ dialog.lightbox button { position: fixed; top: 14px; right: 14px; width: 46px; h
   .s-snow .gr-art > i { display: none; }
   .burst i { opacity: 1; transform: rotate(var(--a)) translateY(-11cqmin) scaleY(1); }
 }
+
+/* Reviews, publishing band and social links */
+.rv-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 44px 64px; }
+.rv-list:empty { display: none; }
+.rv { margin: 0; border-top: 3px solid var(--teal); padding-top: 24px; }
+.rv blockquote { margin: 0; font: 500 21px/1.5 var(--display); }
+.rv figcaption { margin-top: 18px; color: var(--mute); font-size: 15.5px; } .rv figcaption b { color: var(--ink); display: block; font-size: 17px; }
+.rv-video { width: 100%; aspect-ratio: 16/9; border: 0; padding: 0; background: var(--teal-900); color: #fff; font: 700 16px var(--body); cursor: pointer; margin-bottom: 20px; display: grid; place-items: center; }
+iframe.rv-video, video.rv-video { display: block; }
+.rv-empty { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; } .rv-empty > div:first-child { max-width: 620px; } .rv-empty[hidden] { display: none; }
+.rv-share { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(32px,5vw,72px); align-items: start; }
+.rv-q { padding-left: 1.3em; } .rv-q li { margin-bottom: 6px; }
+.rv-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--cream); padding: 16px; font: 15px/1.5 var(--body); }
+.pub-band { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); gap: clamp(28px,5vw,72px); align-items: center; }
+.pub-band ul { margin: 0; }
+.social { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; } .social:empty { display: none; }
+@media (max-width: 860px) { .rv-list, .rv-share, .pub-band { grid-template-columns: minmax(0,1fr); } }
+.page-hero .btn-ghost { color: var(--on-teal); border-color: rgba(255,255,255,.7); }
+.hero2 .ask-link { color: #9fe0d9; }
+.foot .eml { font-size: 14px; }
+@media (min-width: 921px) { .foot { grid-template-columns: 1.4fr .9fr .9fr 1.4fr; } }
+@media (max-width: 560px) { .foot > div:last-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .hero2 .stage .mk { opacity: 1 !important; } }
+.in-making .ao-tip { display: none !important; }

@@ -112,3 +112,13 @@
 
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 }
+
+// Social links in the footer (addresses are in config.js)
+document.querySelectorAll("[data-social]").forEach((box) => {
+  Object.entries(window.OKANE_SOCIAL || {}).forEach(([name, url]) => {
+    if (!/^https:\/\//.test(url)) return;
+    const a = document.createElement("a");
+    a.href = url; a.textContent = name; a.target = "_blank"; a.rel = "noopener noreferrer";
+    box.append(a);
+  });
+});
